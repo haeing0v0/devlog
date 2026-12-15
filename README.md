@@ -1,35 +1,69 @@
-# board-project
+# Devlog
 
-This template should help get you started developing with Vue 3 in Vite.
+Vue 3와 Spring Boot를 활용한 개발 블로그형 게시판 프로젝트입니다.
 
-## Recommended IDE Setup
+## 프로젝트 구조
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=johnsoncodehk.volar) (and disable Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=johnsoncodehk.vscode-typescript-vue-plugin).
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vitejs.dev/config/).
-
-## Project Setup
-
-```sh
-npm install
+```text
+devlog/
+├── board-project/    # Frontend
+└── devlog-api/       # Backend
 ```
 
-### Compile and Hot-Reload for Development
+## 기술 스택
 
-```sh
+### Frontend
+
+- Vue 3
+- Vue Router
+- Vite
+- Tailwind CSS
+- AG Grid
+- Axios
+
+### Backend
+
+- Java 17
+- Spring Boot
+- MyBatis
+- MySQL
+- Gradle
+- BCrypt
+- Session
+
+## 주요 기능
+
+- 회원가입
+- 로그인 / 로그아웃
+- 세션 기반 인증
+- 게시글 작성 / 조회 / 수정 / 삭제
+- 게시글 카테고리 분류
+- 게시글 검색
+- 댓글 작성 / 수정 / 삭제
+- 작성자 권한 확인
+- 게시글 페이지네이션
+- 다크 모드
+
+## 실행 방법
+
+### Frontend
+
+```bash
+cd board-project
+npm install
 npm run dev
 ```
 
-### Compile and Minify for Production
+### Backend
 
-```sh
-npm run build
+```bash
+cd devlog-api
+gradlew bootRun
 ```
 
-### Lint with [ESLint](https://eslint.org/)
+## 프로젝트 구성
 
-```sh
-npm run lint
-```
+Frontend와 Backend를 분리하여 구성했습니다.
+
+- `board-project`: 사용자 화면 및 API 요청 처리
+- `devlog-api`: REST API, 인증, 게시글 및 댓글 비즈니스 로직 처리
