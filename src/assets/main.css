@@ -1,0 +1,122 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  /* 폼 라벨 */
+  .form-label {
+    @apply mb-2 block text-sm font-medium
+      text-gray-700
+      dark:text-gray-300;
+  }
+
+  /* input */
+  .form-input {
+    @apply w-full rounded-lg border
+      border-gray-300 bg-white
+      px-4 py-2.5 text-gray-800
+      outline-none transition
+      placeholder:text-gray-400
+      focus:border-violet-500
+      focus:ring-2 focus:ring-violet-100
+
+      dark:border-gray-700
+      dark:bg-gray-800
+      dark:text-gray-100
+      dark:placeholder:text-gray-500
+      dark:focus:border-violet-400
+      dark:focus:ring-violet-500/20;
+  }
+
+  /* textarea */
+  .form-textarea {
+    @apply w-full resize-none rounded-lg border
+      border-gray-300 bg-white
+      px-4 py-3 text-gray-800
+      outline-none transition
+      placeholder:text-gray-400
+      focus:border-violet-500
+      focus:ring-2 focus:ring-violet-100
+
+      dark:border-gray-700
+      dark:bg-gray-800
+      dark:text-gray-100
+      dark:placeholder:text-gray-500
+      dark:focus:border-violet-400
+      dark:focus:ring-violet-500/20;
+  }
+
+  /* 기본 버튼 */
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition;
+  }
+
+  /* 주요 버튼 */
+  .btn-primary {
+    @apply bg-violet-600 text-white hover:bg-violet-700;
+  }
+
+  /* 보조 버튼 */
+  .btn-secondary {
+    @apply border border-gray-300 bg-white text-gray-600 hover:bg-gray-50
+      dark:border-gray-600 dark:bg-gray-900 dark:text-gray-300
+      dark:hover:bg-gray-800;
+  }
+
+  /* 삭제 버튼 */
+  .btn-danger {
+    @apply bg-red-500 text-white hover:bg-red-600;
+  }
+
+  /* 작은 버튼 */
+  .btn-sm {
+    @apply px-3 py-2 text-xs;
+  }
+
+  /* 텍스트 버튼 */
+  .btn-text {
+    @apply p-0 text-xs text-gray-400 hover:text-violet-600;
+  }
+
+  /* 위험 텍스트 버튼 */
+  .btn-text-danger {
+    @apply p-0 text-xs text-gray-400 hover:text-red-500;
+  }
+
+  .btn-lg {
+    @apply rounded-xl px-4 py-3;
+  }
+  
+  /* =========================
+    AG Grid
+  ========================= */
+
+  .post-grid {
+    --ag-font-size: 14px;
+    --ag-border-color: #e5e7eb;
+    --ag-row-hover-color: #f5f3ff;
+    --ag-range-selection-border-color: transparent;
+  }
+
+  .post-grid .ag-cell-focus {
+    border: none !important;
+    outline: none !important;
+  }
+
+  /* AG Grid 다크모드 */
+  .dark .post-grid {
+    --ag-background-color: #111827;
+    --ag-foreground-color: #e5e7eb;
+
+    --ag-header-background-color: #1f2937;
+    --ag-header-foreground-color: #f3f4f6;
+    --ag-odd-row-background-color: #111827;
+
+    --ag-border-color: #374151;
+    --ag-secondary-border-color: #374151;
+    --ag-row-hover-color: #1f2937;
+
+    --ag-input-focus-border-color: #8b5cf6;
+    --ag-selected-row-background-color: rgba(139, 92, 246, 0.15);
+  }
+}
