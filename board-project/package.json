@@ -13,6 +13,8 @@
     "axios": "^1.22.0",
     "bootstrap": "^5.3.9",
     "bootstrap-icons": "^1.13.2",
+    "dompurify": "^3.5.1",
+    "marked": "^18.4.2",
     "vue": "^3.2.33",
     "vue-router": "^4.1.6"
   },

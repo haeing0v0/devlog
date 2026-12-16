@@ -18,3 +18,4 @@ devlog-api/src/main/resources/application.yml
 # IDE
 .idea/
 .DS_Store
+/.metadata/

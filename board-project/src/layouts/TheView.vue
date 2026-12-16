@@ -12,11 +12,15 @@
         <RouterView />
       </div>
     </main>
+
+    <ChatbotWidget />
   </div>
 </template>
 
 <script setup>
 import { ref } from 'vue';
+
+import ChatbotWidget from '@/components/chatbot/ChatbotWidget.vue';
 import TheSidebar from '@/layouts/TheSidebar.vue';
 
 const collapsed = ref(false);
