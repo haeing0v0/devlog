@@ -1,10 +1,7 @@
-import axios from 'axios';
+import client from './client';
 
-export const sendMessage = async (messages, currentPostId) => {
-  const response = await axios.post('/api/chat', {
+export const sendMessage = (messages, currentPostId) =>
+  client.post('/chat', {
     messages,
     currentPostId,
   });
-
-  return response.data;
-};

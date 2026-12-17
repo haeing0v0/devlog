@@ -6,6 +6,7 @@ public class User {
 	private String loginId;
 	private String password;
 	private String nickname;
+	private String role; //USER: 일반 사용자, ADMIN: 관리자
 	
 	public Long getUserId() {
 		return userId;
@@ -30,5 +31,11 @@ public class User {
 	}
 	public void setNickname(String nickname) {
 		this.nickname = nickname;
+	}
+	public String getRole() {
+		return role;
+	}
+	public void setRole(String role) {
+		this.role = role;
 	}
 }

@@ -198,8 +198,8 @@ const submitMessage = async () => {
         ? Number(route.params.id)
         : null;
 
-    // 첫 번째 기본 AI 인사말을 제외하고 최근 메시지 10개만 가져오기
-    const recentMessages = messages.value.slice(1).slice(-10);
+    // 첫 번째 기본 AI 인사말을 제외하고 최근 메시지 6개만 가져오기
+    const recentMessages = messages.value.slice(1).slice(-6);
 
     const response = await sendMessage(recentMessages, currentPostId);
 

@@ -1,82 +1,59 @@
 <template>
-  <div class="mx-auto max-w-md">
-    <div
-      class="rounded-2xl border border-gray-200 bg-white p-8 shadow-sm dark:border-gray-700 dark:bg-gray-900"
-    >
-      <!-- 제목 -->
-      <div class="mb-8 text-center">
-        <h1 class="text-2xl font-bold text-gray-800 dark:text-gray-100">
-          로그인
-        </h1>
+  <AuthCard
+    title="로그인"
+    description="Devlog에 로그인하세요."
+    :error-message="errorMessage"
+    @submit="submit"
+  >
+    <!-- 아이디 -->
+    <div>
+      <label for="loginId" class="form-label"> 아이디 </label>
 
-        <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
-          Devlog에 로그인하세요.
-        </p>
-      </div>
+      <input
+        id="loginId"
+        v-model="form.loginId"
+        type="text"
+        class="form-input"
+        placeholder="아이디를 입력하세요."
+        required
+      />
+    </div>
 
-      <!-- 로그인 폼 -->
-      <form class="space-y-5" @submit.prevent="submit">
-        <!-- 아이디 -->
-        <div>
-          <label for="loginId" class="form-label"> 아이디 </label>
+    <!-- 비밀번호 -->
+    <div>
+      <label for="password" class="form-label"> 비밀번호 </label>
 
-          <input
-            id="loginId"
-            v-model="form.loginId"
-            type="text"
-            class="form-input"
-            placeholder="아이디를 입력하세요."
-            required
-          />
-        </div>
-
-        <!-- 비밀번호 -->
-        <div>
-          <label for="password" class="form-label"> 비밀번호 </label>
-
-          <input
-            id="password"
-            v-model="form.password"
-            type="password"
-            class="form-input"
-            placeholder="비밀번호를 입력하세요."
-            required
-          />
-        </div>
-
-        <!-- 에러 메시지 -->
-        <p v-if="errorMessage" class="text-sm text-red-500">
-          {{ errorMessage }}
-        </p>
-
-        <!-- 로그인 버튼 -->
-        <button type="submit" class="btn btn-primary btn-lg w-full">
-          로그인
-        </button>
-      </form>
+      <input
+        id="password"
+        v-model="form.password"
+        type="password"
+        class="form-input"
+        placeholder="비밀번호를 입력하세요."
+        required
+      />
     </div>
 
     <!-- 회원가입 -->
-    <div class="py-4 text-center text-sm text-gray-500 dark:text-gray-400">
-      아직 계정이 없으신가요?
+    <template #footer>
+      <div class="py-4 text-center text-sm text-gray-500 dark:text-gray-400">
+        아직 계정이 없으신가요?
 
-      <RouterLink
-        :to="{ name: 'Signup' }"
-        class="ml-1 font-medium text-violet-600 hover:text-violet-700"
-      >
-        회원가입
-      </RouterLink>
-    </div>
-  </div>
+        <RouterLink :to="{ name: 'Signup' }" class="auth-link">
+          회원가입
+        </RouterLink>
+      </div>
+    </template>
+  </AuthCard>
 </template>
 
 <script setup>
 import { reactive, ref } from 'vue';
-import { useRouter } from 'vue-router';
-
+import { getErrorMessage } from '@/api/client';
+import AuthCard from '@/components/auth/AuthCard.vue';
+import { usePostNavigation } from '@/composables/usePostNavigation';
 import { authStore } from '@/stores/auth';
 
-const router = useRouter();
+const { goPostList } = usePostNavigation();
 
 const form = reactive({
   loginId: '',
@@ -92,11 +69,9 @@ const submit = async () => {
   try {
     await authStore.login(form);
 
-    router.push({
-      name: 'PostList',
-    });
+    goPostList();
   } catch (error) {
-    errorMessage.value = error.response?.data || '로그인에 실패했습니다.';
+    errorMessage.value = getErrorMessage(error, '로그인에 실패했습니다.');
   }
 };
 </script>

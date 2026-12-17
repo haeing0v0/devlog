@@ -43,41 +43,37 @@
     <PostTable
       v-if="filteredPosts.length > 0"
       :posts="filteredPosts"
-      @row-click="goPostDetail"
+      @row-click="goPostDetail($event.postId)"
     />
 
     <!-- 검색 결과 없음 -->
-    <div v-else class="py-20 text-center">
-      <i class="bi bi-search text-4xl text-gray-300 dark:text-gray-600"></i>
-
-      <p class="mt-4 text-gray-500 dark:text-gray-400">검색 결과가 없습니다.</p>
-    </div>
+    <EmptyState
+      v-else
+      icon="bi-search"
+      icon-class="text-gray-300 dark:text-gray-600"
+      message="검색 결과가 없습니다."
+    />
   </div>
 </template>
 
 <script setup>
 import { computed, onMounted, ref } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { useRoute } from 'vue-router';
 
+import EmptyState from '@/components/common/EmptyState.vue';
 import PostTable from '@/components/posts/PostTable.vue';
+import { usePostNavigation } from '@/composables/usePostNavigation';
 
 import { getPosts } from '@/api/posts';
 import { categories } from '@/data/categories';
 
 const route = useRoute();
-const router = useRouter();
+const { goPostDetail } = usePostNavigation();
 
 const posts = ref([]);
 
 const fetchPosts = async () => {
-  const data = await getPosts();
-
-  posts.value = data.map(post => ({
-    ...post,
-
-    // 실제 게시글 ID
-    id: post.postId,
-  }));
+  posts.value = await getPosts();
 };
 
 onMounted(() => {
@@ -150,14 +146,4 @@ const filteredPosts = computed(() => {
     number: filtered.length - index,
   }));
 });
-
-// 게시글 상세 이동
-const goPostDetail = post => {
-  router.push({
-    name: 'PostDetail',
-    params: {
-      id: post.id,
-    },
-  });
-};
 </script>

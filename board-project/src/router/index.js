@@ -7,17 +7,17 @@ import PostListView from '@/views/posts/PostListView.vue';
 import PostDetailView from '@/views/posts/PostDetailView.vue';
 import PostCreateView from '@/views/posts/PostCreateView.vue';
 import PostEditView from '@/views/posts/PostEditView.vue';
+import AdminView from '@/views/admin/AdminView.vue';
 
 import { authStore } from '@/stores/auth';
 
 const routes = [
-  // 기본 경로
   {
     path: '/',
     redirect: '/posts',
   },
 
-  // 인증
+  // 로그인
   {
     path: '/login',
     name: 'Login',
@@ -26,6 +26,8 @@ const routes = [
       guestOnly: true,
     },
   },
+
+  // 회원가입
   {
     path: '/signup',
     name: 'Signup',
@@ -75,6 +77,17 @@ const routes = [
     name: 'PostDetail',
     component: PostDetailView,
   },
+
+  // 관리자
+  {
+    path: '/admin',
+    name: 'Admin',
+    component: AdminView,
+    meta: {
+      requiresAuth: true,
+      requiresAdmin: true,
+    },
+  },
 ];
 
 const router = createRouter({
@@ -93,6 +106,13 @@ router.beforeEach(async to => {
   if (to.meta.requiresAuth && !authStore.user) {
     return {
       name: 'Login',
+    };
+  }
+
+  // 관리자 권한이 필요한 페이지
+  if (to.meta.requiresAdmin && authStore.user?.role !== 'ADMIN') {
+    return {
+      name: 'PostList',
     };
   }
 

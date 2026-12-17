@@ -45,7 +45,8 @@ public class AuthController {
 	    return new LoginResponse(
 	            user.getUserId(),
 	            user.getLoginId(),
-	            user.getNickname()
+	            user.getNickname(),
+	            user.getRole()
 	    );
 	}
 	
@@ -65,7 +66,8 @@ public class AuthController {
 	    return new LoginResponse(
 	            user.getUserId(),
 	            user.getLoginId(),
-	            user.getNickname()
+	            user.getNickname(),
+	            user.getRole()
 	    );
 	}
 	

@@ -99,47 +99,46 @@
         <span v-if="!collapsed">글쓰기</span>
       </RouterLink>
 
-      <!-- 펼쳐진 상태 -->
-      <template v-if="!collapsed">
-        <div class="my-3 border-t border-gray-100 dark:border-gray-700"></div>
+      <!-- 관리자 -->
+      <RouterLink
+        v-if="authStore.user?.role === 'ADMIN'"
+        to="/admin"
+        class="sidebar-item"
+        :class="{ 'justify-center px-0': collapsed }"
+        title="관리자"
+      >
+        <i class="bi bi-shield-lock text-lg"></i>
 
-        <span
-          class="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500"
-        >
-          Categories
-        </span>
+        <span v-if="!collapsed">관리자</span>
+      </RouterLink>
 
-        <RouterLink
-          v-for="category in categories"
-          :key="category.id"
-          :to="`/posts/category/${category.id}`"
-          class="sidebar-item"
-          :title="category.name"
-        >
-          <i :class="['bi', category.icon, 'text-base']"></i>
+      <!-- 카테고리 -->
+      <div
+        class="my-3 border-t border-gray-100 dark:border-gray-700"
+        :class="{ 'mx-2': collapsed }"
+      ></div>
 
-          <span>
-            {{ category.name }}
-          </span>
-        </RouterLink>
-      </template>
+      <span
+        v-if="!collapsed"
+        class="px-3 py-2 text-xs font-semibold uppercase tracking-wider text-gray-400 dark:text-gray-500"
+      >
+        Categories
+      </span>
 
-      <!-- 접힌 상태 -->
-      <template v-else>
-        <div
-          class="mx-2 my-3 border-t border-gray-100 dark:border-gray-700"
-        ></div>
+      <RouterLink
+        v-for="category in categories"
+        :key="category.id"
+        :to="`/posts/category/${category.id}`"
+        class="sidebar-item"
+        :class="{ 'justify-center px-0': collapsed }"
+        :title="category.name"
+      >
+        <i
+          :class="['bi', category.icon, collapsed ? 'text-lg' : 'text-base']"
+        ></i>
 
-        <RouterLink
-          v-for="category in categories"
-          :key="category.id"
-          :to="`/posts/category/${category.id}`"
-          class="sidebar-item justify-center px-0"
-          :title="category.name"
-        >
-          <i :class="['bi', category.icon, 'text-lg']"></i>
-        </RouterLink>
-      </template>
+        <span v-if="!collapsed">{{ category.name }}</span>
+      </RouterLink>
     </nav>
 
     <!-- Bottom -->

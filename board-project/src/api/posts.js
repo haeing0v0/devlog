@@ -1,31 +1,16 @@
-import axios from 'axios';
+import client from './client';
 
 // 게시글 전체 조회
-export const getPosts = async () => {
-  const response = await axios.get('/api/posts');
-  return response.data;
-};
+export const getPosts = () => client.get('/posts');
 
 // 게시글 상세 조회
-export const getPost = async id => {
-  const response = await axios.get(`/api/posts/${id}`);
-  return response.data;
-};
+export const getPost = id => client.get(`/posts/${id}`);
 
 // 게시글 등록
-export const createPost = async form => {
-  const response = await axios.post('/api/posts', form);
-  return response.data;
-};
+export const createPost = form => client.post('/posts', form);
 
 // 게시글 수정
-export const updatePost = async (id, form) => {
-  const response = await axios.put(`/api/posts/${id}`, form);
-  return response.data;
-};
+export const updatePost = (id, form) => client.put(`/posts/${id}`, form);
 
 // 게시글 삭제
-export const deletePost = async id => {
-  const response = await axios.delete(`/api/posts/${id}`);
-  return response.data;
-};
+export const deletePost = id => client.delete(`/posts/${id}`);

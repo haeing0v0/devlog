@@ -71,7 +71,7 @@
 	        OR c.category_name LIKE CONCAT('%', #{keyword}, '%')
 	        OR c.category_code LIKE CONCAT('%', #{keyword}, '%')
 	    ORDER BY p.post_id DESC
-	    LIMIT 10
+	    LIMIT 5
 	</select>
 	
 	<!--게시글 등록-->

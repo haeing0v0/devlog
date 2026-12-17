@@ -11,18 +11,15 @@
 </template>
 
 <script setup>
-import { useRouter } from 'vue-router';
-
 import PostForm from '@/components/posts/PostForm.vue';
 import { createPost } from '@/api/posts';
+import { usePostNavigation } from '@/composables/usePostNavigation';
 
-const router = useRouter();
+const { goPostList } = usePostNavigation();
 
 const save = async form => {
   await createPost(form);
 
-  router.push({
-    name: 'PostList',
-  });
+  goPostList();
 };
 </script>

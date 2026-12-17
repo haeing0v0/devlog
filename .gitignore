@@ -19,3 +19,7 @@ devlog-api/src/main/resources/application.yml
 .idea/
 .DS_Store
 /.metadata/
+
+# Eclipse / STS workspace metadata
+.metadata/
+**/.metadata/

@@ -38,7 +38,8 @@
 			user_id,
 			login_id,
 			password,
-			nickname
+			nickname,
+			role
 		FROM users
 		WHERE login_id = #{loginId}
 	</select>
@@ -49,7 +50,8 @@
 	        user_id,
 	        login_id,
 	        password,
-	        nickname
+	        nickname,
+	        role
 	    FROM users
 	    WHERE user_id = #{userId}
 	</select>

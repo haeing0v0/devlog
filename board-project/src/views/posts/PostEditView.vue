@@ -15,30 +15,27 @@
     </div>
 
     <!-- 게시글이 없을 때 -->
-    <div v-else class="py-20 text-center">
-      <i class="bi bi-exclamation-circle text-4xl text-gray-400"></i>
-
-      <p class="mt-4 text-gray-500 dark:text-gray-400">
-        존재하지 않는 게시글입니다.
-      </p>
-
-      <button type="button" class="btn btn-primary mt-6" @click="goList">
-        목록으로
-      </button>
-    </div>
+    <EmptyState
+      v-else
+      message="존재하지 않는 게시글입니다."
+      action-label="목록으로"
+      @action="goPostList"
+    />
   </div>
 </template>
 
 <script setup>
 import { computed, onMounted, ref } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { useRoute } from 'vue-router';
 
+import EmptyState from '@/components/common/EmptyState.vue';
 import PostForm from '@/components/posts/PostForm.vue';
+import { usePostNavigation } from '@/composables/usePostNavigation';
 
 import { getPost, updatePost } from '@/api/posts';
 
 const route = useRoute();
-const router = useRouter();
+const { goPostList, goPostDetail } = usePostNavigation();
 
 const post = ref(null);
 
@@ -60,18 +57,6 @@ onMounted(() => {
 const update = async form => {
   await updatePost(postId.value, form);
 
-  router.push({
-    name: 'PostDetail',
-    params: {
-      id: postId.value,
-    },
-  });
-};
-
-// 목록 이동
-const goList = () => {
-  router.push({
-    name: 'PostList',
-  });
+  goPostDetail(postId.value);
 };
 </script>

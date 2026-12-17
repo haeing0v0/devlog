@@ -1,29 +1,16 @@
-import axios from 'axios';
+import client from './client';
 
 // 댓글 목록 조회
-export const getComments = async postId => {
-  const response = await axios.get(`/api/posts/${postId}/comments`);
-
-  return response.data;
-};
+export const getComments = postId => client.get(`/posts/${postId}/comments`);
 
 // 댓글 작성
-export const createComment = async (postId, form) => {
-  const response = await axios.post(`/api/posts/${postId}/comments`, form);
-
-  return response.data;
-};
+export const createComment = (postId, form) =>
+  client.post(`/posts/${postId}/comments`, form);
 
 // 댓글 수정
-export const updateComment = async (commentId, form) => {
-  const response = await axios.put(`/api/comments/${commentId}`, form);
-
-  return response.data;
-};
+export const updateComment = (commentId, form) =>
+  client.put(`/comments/${commentId}`, form);
 
 // 댓글 삭제
-export const deleteComment = async commentId => {
-  const response = await axios.delete(`/api/comments/${commentId}`);
-
-  return response.data;
-};
+export const deleteComment = commentId =>
+  client.delete(`/comments/${commentId}`);

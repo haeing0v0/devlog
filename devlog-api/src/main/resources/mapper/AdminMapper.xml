@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.devlog.admin.mapper.AdminMapper">
+
+    <!-- 전체 회원 수 -->
+    <select id="countUsers" resultType="long">
+        SELECT
+            COUNT(*)
+        FROM users
+    </select>
+
+    <!-- 전체 게시글 수 -->
+    <select id="countPosts" resultType="long">
+        SELECT
+            COUNT(*)
+        FROM posts
+    </select>
+
+    <!-- 전체 댓글 수 -->
+    <select id="countComments" resultType="long">
+        SELECT
+            COUNT(*)
+        FROM comments
+    </select>
+    
+    <!-- 회원 목록 -->
+	<select
+	    id="findUsers"
+	    resultType="com.devlog.admin.dto.AdminUserResponse">
+	
+	    SELECT
+	        user_id,
+	        login_id,
+	        nickname,
+	        role,
+	        created_at
+	    FROM users
+	    <where>
+	        <if test="keyword != null and keyword != ''">
+	            AND (
+	                login_id LIKE CONCAT('%', #{keyword}, '%')
+	                OR nickname LIKE CONCAT('%', #{keyword}, '%')
+	            )
+	        </if>
+	    </where>
+	    ORDER BY
+	        user_id DESC
+	
+	</select>
+	
+	<!-- 회원 권한 변경 -->
+	<update id="updateUserRole">
+	
+	    UPDATE users
+	    SET
+	        role = #{role}
+	    WHERE user_id = #{userId}
+	
+	</update>
+	
+	<!-- 게시글 목록 -->
+	<select
+	    id="findPosts"
+	    resultType="com.devlog.admin.dto.AdminPostResponse">
+	
+	    SELECT
+	        p.post_id,
+	        p.title,
+	        u.login_id,
+	        u.nickname,
+	        c.category_name,
+	        p.views,
+	        p.created_at
+	    FROM posts p
+	    INNER JOIN users u
+	        ON p.user_id = u.user_id
+	    INNER JOIN categories c
+	        ON p.category_id = c.category_id
+	    <where>
+	        <if test="keyword != null and keyword != ''">
+	            AND (
+	                p.title LIKE CONCAT('%', #{keyword}, '%')
+	                OR u.login_id LIKE CONCAT('%', #{keyword}, '%')
+	                OR u.nickname LIKE CONCAT('%', #{keyword}, '%')
+	            )
+	        </if>
+	    </where>
+	    ORDER BY
+	        p.post_id DESC
+	
+	</select>
+	
+	<!-- 관리자 게시글 삭제 -->
+	<delete id="deletePost">
+	    DELETE FROM posts
+	    WHERE post_id = #{postId}
+	</delete>
+	
+	<!-- 댓글 목록 -->
+	<select
+	    id="findComments"
+	    resultType="com.devlog.admin.dto.AdminCommentResponse">
+	
+	    SELECT
+	        c.comment_id,
+	        c.post_id,
+	        p.title AS post_title,
+	        c.content,
+	        u.login_id,
+	        u.nickname,
+	        c.created_at
+	    FROM comments c
+	    INNER JOIN users u
+	        ON c.user_id = u.user_id
+	    INNER JOIN posts p
+	        ON c.post_id = p.post_id
+	    <where>
+	        <if test="keyword != null and keyword != ''">
+	            AND (
+	                c.content LIKE CONCAT('%', #{keyword}, '%')
+	                OR u.login_id LIKE CONCAT('%', #{keyword}, '%')
+	                OR u.nickname LIKE CONCAT('%', #{keyword}, '%')
+	            )
+	        </if>
+	    </where>
+	    ORDER BY
+	        c.comment_id DESC
+	</select>
+	
+	<!-- 관리자 댓글 삭제 -->
+	<delete id="deleteComment">
+	
+	    DELETE FROM comments
+	    WHERE comment_id = #{commentId}
+	
+	</delete>
+	
+	<!-- 최근 가입 회원 -->
+	<select
+	    id="findRecentUsers"
+	    resultType="com.devlog.admin.dto.AdminUserResponse">
+	
+	    SELECT
+	        user_id,
+	        login_id,
+	        nickname,
+	        role,
+	        created_at
+	    FROM users
+	    ORDER BY
+	        created_at DESC,
+	        user_id DESC
+	    LIMIT 5
+	</select>
+	
+	<!-- 최근 게시글 -->
+	<select
+	    id="findRecentPosts"
+	    resultType="com.devlog.admin.dto.AdminPostResponse">
+	
+	    SELECT
+	        p.post_id,
+	        p.title,
+	        u.login_id,
+	        u.nickname,
+	        c.category_name,
+	        p.views,
+	        p.created_at
+	    FROM posts p
+	    INNER JOIN users u
+	        ON p.user_id = u.user_id
+	    INNER JOIN categories c
+	        ON p.category_id = c.category_id
+	    ORDER BY
+	        p.created_at DESC,
+	        p.post_id DESC
+	    LIMIT 5
+	</select>
+</mapper>

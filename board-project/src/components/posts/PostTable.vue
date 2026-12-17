@@ -1,20 +1,13 @@
 <template>
-  <div class="post-grid ag-theme-alpine w-full">
-    <AgGridVue
-      class="w-full"
-      domLayout="autoHeight"
-      :columnDefs="columnDefs"
-      :rowData="posts"
-      :defaultColDef="defaultColDef"
-      :pagination="true"
-      :paginationPageSize="10"
-      @row-clicked="onRowClicked"
-    />
-  </div>
+  <BaseGrid
+    :column-defs="columnDefs"
+    :row-data="posts"
+    @row-clicked="onRowClicked"
+  />
 </template>
 
 <script setup>
-import { AgGridVue } from 'ag-grid-vue3';
+import BaseGrid from '@/components/common/BaseGrid.vue';
 
 defineProps({
   posts: {
@@ -58,11 +51,6 @@ const columnDefs = [
     width: 140,
   },
 ];
-
-const defaultColDef = {
-  sortable: true,
-  resizable: true,
-};
 
 const onRowClicked = event => {
   emit('row-click', event.data);

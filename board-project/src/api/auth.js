@@ -1,25 +1,13 @@
-import axios from 'axios';
+import client from './client';
 
 // 회원가입
-export const signup = async form => {
-  const response = await axios.post('/api/auth/signup', form);
-  return response.data;
-};
+export const signup = form => client.post('/auth/signup', form);
 
 // 로그인
-export const login = async form => {
-  const response = await axios.post('/api/auth/login', form);
-  return response.data;
-};
+export const login = form => client.post('/auth/login', form);
 
 // 현재 로그인 사용자 조회
-export const getMe = async () => {
-  const response = await axios.get('/api/auth/me');
-  return response.data;
-};
+export const getMe = () => client.get('/auth/me');
 
 // 로그아웃
-export const logout = async () => {
-  const response = await axios.post('/api/auth/logout');
-  return response.data;
-};
+export const logout = () => client.post('/auth/logout');
